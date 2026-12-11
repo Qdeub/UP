@@ -1,0 +1,15 @@
+BEGIN;
+INSERT INTO service_center.clients (name, phone) VALUES ('Новый Клиент', '+79998887766');
+INSERT INTO service_center.devices (client_id, name, device_type) VALUES ((SELECT max(id) FROM service_center.clients), 'Новый Ноутбук', 'Ноутбук');
+INSERT INTO service_center.repair_orders (device_id, employee_id, name, status) VALUES ((SELECT max(id) FROM service_center.devices), 1, 'Срочный ремонт', 'accepted');
+INSERT INTO service_center.order_services (order_id, service_id, quantity, unit_price) VALUES ((SELECT max(id) FROM service_center.repair_orders), 1, 1, 500.00);
+COMMIT;
+BEGIN;
+UPDATE service_center.repair_orders SET status = 'completed', completion_date = CURRENT_DATE WHERE id = (SELECT max(id) FROM service_center.repair_orders);
+COMMIT;
+BEGIN;
+DELETE FROM service_center.repair_orders WHERE id = (SELECT max(id) FROM service_center.repair_orders);
+ROLLBACK;
+BEGIN;
+UPDATE service_center.repair_orders SET status = 'completed', completion_date = NULL WHERE id = 1;
+ROLLBACK;
