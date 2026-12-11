@@ -1,4 +1,6 @@
--- Скрипт 02: Создание схемы, таблиц и ограничений
+-- Скрипт 02: Создание схемы и таблиц
+-- Запускать внутри БД service_center
+
 CREATE SCHEMA IF NOT EXISTS sc;
 SET search_path TO sc, public;
 
