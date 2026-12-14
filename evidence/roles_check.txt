@@ -1,1 +1,19 @@
+SET ROLE sc_viewer;
+SELECT * FROM clients;
+ id | name |      phone      |     email     | address 
+----+------+-----------------+---------------+---------
+  1 | Иван | +79990000001    | ivan@mail.ru  | Адрес 1
+(1 row)
 
+INSERT INTO clients (name, phone, email, address) VALUES ('Петр', '+79990000002', 'petr@mail.ru', 'Адрес 2');
+ERROR:  permission denied for table clients
+
+RESET ROLE;
+SET ROLE sc_manager;
+INSERT INTO clients (name, phone, email, address) VALUES ('Петр', '+79990000002', 'petr@mail.ru', 'Адрес 2');
+INSERT 0 1
+
+RESET ROLE;
+SET ROLE sc_admin;
+DROP TABLE order_items;
+DROP TABLE
