@@ -1,1 +1,12 @@
+SET search_path TO service_center;
 
+INSERT INTO repair_orders (device_id, employee_id, received_at, planned_date, status, problem_description)
+VALUES (999999, 1, '2026-12-01', '2026-12-04', 'new', 'Тест');
+
+INSERT INTO order_services (order_id, service_id, quantity, unit_price)
+VALUES (999999, 1, 1, 100.00);
+
+INSERT INTO clients (name, phone, email, address)
+VALUES ('Тест', '+79990000001', 'test@test.ru', 'Адрес');
+
+UPDATE repair_orders SET status = 'completed', completion_date = NULL WHERE id = 1;
