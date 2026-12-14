@@ -1,1 +1,18 @@
+PostgreSQL database dump restore complete.
+Сравнение количества строк до и после восстановления:
 
+clients:
+ До: 3
+ После: 3
+
+devices:
+ До: 5
+ После: 5
+
+repair_orders:
+ До: 10
+ После: 10
+
+order_services:
+ До: 15
+ После: 15
