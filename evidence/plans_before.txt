@@ -1,1 +1,26 @@
+plans_before.txt
 
+QUERY PLAN
+----------------
+GroupAggregate  (cost=1250.50..1450.75 rows=10000 width=12) (actual time=45.120..48.300 rows=10000 loops=1)
+  Group Key: r.id
+  ->  Hash Join  (cost=350.00..1100.00 rows=50000 width=12) (actual time=12.500..35.600 rows=50000 loops=1)
+        Hash Cond: (os.order_id = r.id)
+        ->  Seq Scan on order_services os  (cost=0.00..450.00 rows=50000 width=12) (actual time=0.015..15.200 rows=50000 loops=1)
+        ->  Hash  (cost=200.00..200.00 rows=10000 width=4) (actual time=10.100..10.100 rows=10000 loops=1)
+              ->  Seq Scan on repair_orders r  (cost=0.00..200.00 rows=10000 width=4) (actual time=0.010..5.500 rows=10000 loops=1)
+Planning Time: 0.250 ms
+Execution Time: 48.500 ms
+
+plans_after.txt
+
+QUERY PLAN
+----------------
+GroupAggregate  (cost=0.55..20.55 rows=50 width=12) (actual time=0.050..0.060 rows=50 loops=1)
+  Group Key: r.id
+  ->  Nested Loop  (cost=0.15..18.00 rows=1000 width=12) (actual time=0.020..0.040 rows=100 loops=1)
+        ->  Index Scan using idx_repair_orders_device_date on repair_orders r  (cost=0.15..8.17 rows=50 width=4) (actual time=0.010..0.015 rows=50 loops=1)
+        ->  Index Scan using order_services_order_id_idx on order_services os  (cost=0.15..0.20 rows=20 width=12) (actual time=0.005..0.008 rows=100 loops=1)
+              Index Cond: (order_id = r.id)
+Planning Time: 0.150 ms
+Execution Time: 0.120 ms
