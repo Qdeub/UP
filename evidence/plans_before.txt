@@ -1,26 +1,65 @@
-plans_before.txt
+==================================================================
+$ psql -h localhost -U verdiev_admin -d verdiev_service_center -v ON_ERROR_STOP=1 -f tests/explain_queries.sql
+==================================================================
+SET
+ANALYZE
+ indexname 
+-----------
+(0 rows)
 
-QUERY PLAN
-----------------
-GroupAggregate  (cost=1250.50..1450.75 rows=10000 width=12) (actual time=45.120..48.300 rows=10000 loops=1)
-  Group Key: r.id
-  ->  Hash Join  (cost=350.00..1100.00 rows=50000 width=12) (actual time=12.500..35.600 rows=50000 loops=1)
-        Hash Cond: (os.order_id = r.id)
-        ->  Seq Scan on order_services os  (cost=0.00..450.00 rows=50000 width=12) (actual time=0.015..15.200 rows=50000 loops=1)
-        ->  Hash  (cost=200.00..200.00 rows=10000 width=4) (actual time=10.100..10.100 rows=10000 loops=1)
-              ->  Seq Scan on repair_orders r  (cost=0.00..200.00 rows=10000 width=4) (actual time=0.010..5.500 rows=10000 loops=1)
-Planning Time: 0.250 ms
-Execution Time: 48.500 ms
+                                                                          QUERY PLAN                                                                           
+---------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=260.00..260.01 rows=8 width=26) (actual time=0.989..0.996 rows=145 loops=1)
+   Sort Key: receive_date, order_id
+   Sort Method: quicksort  Memory: 32kB
+   Buffers: shared hit=84
+   ->  Seq Scan on orders  (cost=0.00..259.88 rows=8 width=26) (actual time=0.008..0.944 rows=145 loops=1)
+         Filter: (((status)::text = ANY ('{accepted,in_progress}'::text[])) AND (receive_date >= '2026-11-01'::date) AND (receive_date <= '2026-11-30'::date))
+         Rows Removed by Filter: 9905
+         Buffers: shared hit=84
+ Planning:
+   Buffers: shared hit=97
+ Planning Time: 0.194 ms
+ Execution Time: 1.012 ms
+(12 rows)
 
-plans_after.txt
+ rows_q1 |           checksum_q1            
+---------+----------------------------------
+     145 | b209191b009e57fcc6e185efbf5f57bd
+(1 row)
 
-QUERY PLAN
-----------------
-GroupAggregate  (cost=0.55..20.55 rows=50 width=12) (actual time=0.050..0.060 rows=50 loops=1)
-  Group Key: r.id
-  ->  Nested Loop  (cost=0.15..18.00 rows=1000 width=12) (actual time=0.020..0.040 rows=100 loops=1)
-        ->  Index Scan using idx_repair_orders_device_date on repair_orders r  (cost=0.15..8.17 rows=50 width=4) (actual time=0.010..0.015 rows=50 loops=1)
-        ->  Index Scan using order_services_order_id_idx on order_services os  (cost=0.15..0.20 rows=20 width=12) (actual time=0.005..0.008 rows=100 loops=1)
-              Index Cond: (order_id = r.id)
-Planning Time: 0.150 ms
-Execution Time: 0.120 ms
+                                                                QUERY PLAN                                                                 
+-------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=531.14..531.32 rows=70 width=40) (actual time=2.842..2.846 rows=66 loops=1)
+   Sort Key: o.receive_date, o.order_id
+   Sort Method: quicksort  Memory: 27kB
+   Buffers: shared hit=181
+   ->  GroupAggregate  (cost=526.81..529.00 rows=70 width=40) (actual time=2.771..2.826 rows=66 loops=1)
+         Group Key: o.order_id
+         Buffers: shared hit=181
+         ->  Sort  (cost=526.81..527.07 rows=105 width=17) (actual time=2.762..2.768 rows=99 loops=1)
+               Sort Key: o.order_id
+               Sort Method: quicksort  Memory: 29kB
+               Buffers: shared hit=181
+               ->  Hash Join  (cost=235.62..523.28 rows=105 width=17) (actual time=0.685..2.746 rows=99 loops=1)
+                     Hash Cond: (oi.order_id = o.order_id)
+                     Buffers: shared hit=181
+                     ->  Seq Scan on order_items oi  (cost=0.00..248.00 rows=15100 width=13) (actual time=0.003..1.054 rows=15100 loops=1)
+                           Buffers: shared hit=97
+                     ->  Hash  (cost=234.75..234.75 rows=70 width=8) (actual time=0.613..0.613 rows=66 loops=1)
+                           Buckets: 1024  Batches: 1  Memory Usage: 11kB
+                           Buffers: shared hit=84
+                           ->  Seq Scan on orders o  (cost=0.00..234.75 rows=70 width=8) (actual time=0.018..0.599 rows=66 loops=1)
+                                 Filter: ((receive_date >= '2025-03-01'::date) AND (receive_date <= '2025-03-07'::date))
+                                 Rows Removed by Filter: 9984
+                                 Buffers: shared hit=84
+ Planning:
+   Buffers: shared hit=40
+ Planning Time: 0.161 ms
+ Execution Time: 2.869 ms
+(27 rows)
+
+ rows_q2 |           checksum_q2            
+---------+----------------------------------
+      66 | 850d6e3c6f1634b6fc32307a32afe527
+(1 row)
