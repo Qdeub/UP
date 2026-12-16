@@ -18,7 +18,7 @@
 | Параметр | Значение |
 |---|---|
 | СУБД | PostgreSQL 16 (все скрипты проверены на 16.15) |
-| База данных | `verdiev_service_center` (кодировка UTF8) |
+| База данных | `adzhigaitarov_service_center` (кодировка UTF8) |
 | Схема | `service_center` |
 | Таблицы | `clients`, `devices`, `employees`, `services`, `orders`, `order_items` |
 | Связи | 1:N clients→devices, devices→orders, employees→orders; M:N orders↔services через order_items |
@@ -28,7 +28,7 @@
 ## Структура репозитория
 
 ```text
-UP_11_01_Verdiev/
+UP_11_01_Adzhigaitarov/
 ├── README.md                    — это описание
 ├── design/
 │   ├── erd.png                  — ER-диаграмма (draw.io)
