@@ -1,9 +1,9 @@
 Проверка backup/restore — 15.12.2026 23:03 UTC+5
-Пользователь: verdiev_admin · БД-источник: verdiev_service_center · БД-копия: verdiev_service_center_restore
+Пользователь: Adzhigaitarov_admin · БД-источник: Adzhigaitarov_service_center · БД-копия: Adzhigaitarov_service_center_restore
 
 ------------------------------------------------------------------
 [1/4] Создание резервной копии (custom format)
-$ pg_dump -h localhost -U verdiev_admin -d verdiev_service_center -Fc -f backup/database.dump
+$ pg_dump -h localhost -U Adzhigaitarov_admin -d Adzhigaitarov_service_center -Fc -f backup/database.dump
 OK, размер: 267850 байт
 
 ------------------------------------------------------------------
@@ -13,10 +13,10 @@ $ pg_restore --list backup/database.dump | grep -c ';'
 
 ------------------------------------------------------------------
 [3/4] Развёртывание копии в отдельную БД
-$ psql -h localhost -U verdiev_admin -d postgres -c "CREATE DATABASE verdiev_service_center_restore WITH TEMPLATE = template0 ENCODING = 'UTF8'"
+$ psql -h localhost -U Adzhigaitarov_admin -d postgres -c "CREATE DATABASE Adzhigaitarov_service_center_restore WITH TEMPLATE = template0 ENCODING = 'UTF8'"
 CREATE DATABASE
 
-$ pg_restore -h localhost -U verdiev_admin -d verdiev_service_center_restore --exit-on-error backup/database.dump
+$ pg_restore -h localhost -U Adzhigaitarov_admin -d Adzhigaitarov_service_center_restore --exit-on-error backup/database.dump
 pg_restore: завершено без ошибок (код 0)
 
 ------------------------------------------------------------------
