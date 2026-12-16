@@ -4,4 +4,4 @@ CREATE DATABASE verdiev_service_center
          TEMPLATE = template0;
 
 COMMENT ON DATABASE verdiev_service_center
-    IS 'УП 11.01: база данных сервисного центра (Вердиев, ИС 24/9-2)';
+    IS 'УП 11.01: база данных сервисного центра (Аджигайтаров, ИС 24/9-2)';
