@@ -1,57 +1,53 @@
 # Словарь данных
 
-## 1. clients (Клиенты)
+### Таблица `clients` (Клиенты)
 | Поле | Тип | Ограничения | Описание |
 |---|---|---|---|
-| id | SERIAL | PK | Идентификатор |
-| name | VARCHAR(150) | NOT NULL | ФИО |
-| phone | VARCHAR(20) | NOT NULL, UNIQUE | Телефон |
-| email | VARCHAR(100) | UNIQUE | Email |
+| `client_id` | SERIAL | PRIMARY KEY | Уникальный идентификатор клиента |
+| `full_name` | VARCHAR(150) | NOT NULL | ФИО клиента |
+| `phone` | VARCHAR(20) | UNIQUE, NOT NULL | Телефон |
+| `email` | VARCHAR(100) | UNIQUE | Электронная почта |
 
-## 2. devices (Устройства)
+### Таблица `employees` (Сотрудники)
 | Поле | Тип | Ограничения | Описание |
 |---|---|---|---|
-| id | SERIAL | PK | Идентификатор |
-| client_id | INT | NOT NULL, FK -> clients(id) ON DELETE RESTRICT | Владелец |
-| model | VARCHAR(100) | NOT NULL | Модель |
-| serial_number | VARCHAR(100) | | Серийный номер |
+| `employee_id` | SERIAL | PRIMARY KEY | Уникальный идентификатор |
+| `full_name` | VARCHAR(150) | NOT NULL | ФИО |
+| `position` | VARCHAR(100) | NOT NULL, DEFAULT 'Мастер' | Должность |
 
-## 3. employees (Сотрудники)
+### Таблица `devices` (Устройства)
 | Поле | Тип | Ограничения | Описание |
 |---|---|---|---|
-| id | SERIAL | PK | Идентификатор |
-| name | VARCHAR(150) | NOT NULL | ФИО |
-| position | VARCHAR(80) | | Должность |
+| `device_id` | SERIAL | PRIMARY KEY | Уникальный идентификатор |
+| `client_id` | INT | NOT NULL, FOREIGN KEY -> clients (ON DELETE CASCADE) | Владелец устройства |
+| `model` | VARCHAR(100) | NOT NULL | Модель устройства |
+| `serial_number` | VARCHAR(100) | UNIQUE, NOT NULL | Серийный номер |
 
-## 4. order_statuses (Статусы заказов)
+### Таблица `services` (Услуги)
 | Поле | Тип | Ограничения | Описание |
 |---|---|---|---|
-| id | SMALLINT | PK | Код статуса |
-| name | VARCHAR(50) | NOT NULL | Название статуса |
+| `service_id` | SERIAL | PRIMARY KEY | Уникальный идентификатор |
+| `service_name` | VARCHAR(150) | UNIQUE, NOT NULL | Название услуги |
+| `current_price` | NUMERIC(10,2) | NOT NULL, CHECK >= 0 | Текущая цена |
 
-## 5. services (Каталог услуг)
+### Таблица `orders` (Заказы)
 | Поле | Тип | Ограничения | Описание |
 |---|---|---|---|
-| id | SERIAL | PK | Идентификатор |
-| name | VARCHAR(150) | NOT NULL, UNIQUE | Наименование |
-| price | NUMERIC(10,2) | NOT NULL, CHECK (>= 0) | Текущая стоимость |
+| `order_id` | SERIAL | PRIMARY KEY | Уникальный идентификатор |
+| `device_id` | INT | NOT NULL, FOREIGN KEY -> devices (ON DELETE RESTRICT) | Устройство в ремонте |
+| `employee_id` | INT | NOT NULL, FOREIGN KEY -> employees (ON DELETE RESTRICT) | Ответственный сотрудник |
+| `receive_date` | DATE | NOT NULL, DEFAULT CURRENT_DATE | Дата приема |
+| `planned_completion_date` | DATE | CHECK IS NULL OR >= receive_date | Плановая дата завершения (если известна) |
+| `actual_completion_date` | DATE | CHECK IS NULL OR >= receive_date | Фактическая дата завершения |
+| `status` | VARCHAR(20) | NOT NULL, DEFAULT 'accepted', CHECK (accepted, in_progress, completed, cancelled) | Статус заказа |
 
-## 6. orders (Заказы)
-| Поле | Тип | Ограничения | Описание |
-|---|---|---|---|
-| id | SERIAL | PK | Идентификатор |
-| device_id | INT | NOT NULL, FK -> devices(id) ON DELETE RESTRICT | Устройство |
-| employee_id | INT | NOT NULL, FK -> employees(id) ON DELETE RESTRICT | Ответственный |
-| status_id | SMALLINT | NOT NULL, FK -> order_statuses(id) | Статус |
-| accept_date | DATE | NOT NULL, DEFAULT CURRENT_DATE | Дата приема |
-| planned_end_date | DATE | CHECK (>= accept_date) | Плановая дата |
-| actual_end_date | DATE | CHECK (>= accept_date) | Фактическая дата |
+> Ограничение `chk_orders_completed`: завершённый заказ (`status = 'completed'`) обязан иметь `actual_completion_date`, а незавершённые — не могут её иметь.
 
-## 7. order_items (Позиции заказов, M:N)
+### Таблица `order_items` (Позиции заказов)
 | Поле | Тип | Ограничения | Описание |
 |---|---|---|---|
-| id | SERIAL | PK | Идентификатор |
-| order_id | INT | NOT NULL, FK -> orders(id) ON DELETE CASCADE | Заказ |
-| service_id | INT | NOT NULL, FK -> services(id) ON DELETE RESTRICT | Услуга |
-| quantity | INT | NOT NULL, CHECK (> 0) | Количество |
-| price | NUMERIC(10,2) | NOT NULL, CHECK (>= 0) | Цена на момент оформления |
+| `order_item_id` | SERIAL | PRIMARY KEY | Уникальный идентификатор |
+| `order_id` | INT | NOT NULL, FOREIGN KEY -> orders (ON DELETE CASCADE) | Заказ |
+| `service_id` | INT | NOT NULL, FOREIGN KEY -> services (ON DELETE RESTRICT) | Услуга |
+| `quantity` | INT | NOT NULL, DEFAULT 1, CHECK > 0 | Количество |
+| `price_at_order` | NUMERIC(10,2) | NOT NULL, CHECK >= 0 | Цена на момент оформления |
