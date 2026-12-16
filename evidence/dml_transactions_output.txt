@@ -3,14 +3,14 @@
 
 ==================================================================
 Этап 1 из 6 — создание БД
-$ psql -h localhost -U verdiev_admin -d postgres -v ON_ERROR_STOP=1 -f sql/01_create_database.sql
+$ psql -h localhost -U Adzhigaitarov_admin -d postgres -v ON_ERROR_STOP=1 -f sql/01_create_database.sql
 ==================================================================
 CREATE DATABASE
 COMMENT
 
 ==================================================================
 Этап 2 из 6 — схема и таблицы
-$ psql -h localhost -U verdiev_admin -d verdiev_service_center -v ON_ERROR_STOP=1 -f sql/02_schema.sql
+$ psql -h localhost -U Adzhigaitarov_admin -d Adzhigaitarov_service_center -v ON_ERROR_STOP=1 -f sql/02_schema.sql
 ==================================================================
 BEGIN
 CREATE SCHEMA
@@ -25,7 +25,7 @@ COMMIT
 
 ==================================================================
 Этап 3 из 6 — базовый набор данных
-$ psql -h localhost -U verdiev_admin -d verdiev_service_center -v ON_ERROR_STOP=1 -f sql/03_seed.sql
+$ psql -h localhost -U Adzhigaitarov_admin -d Adzhigaitarov_service_center -v ON_ERROR_STOP=1 -f sql/03_seed.sql
 ==================================================================
 BEGIN
 SET
@@ -40,7 +40,7 @@ COMMIT
 
 ==================================================================
 Этап 4 из 6 — нагрузочный набор
-$ psql -h localhost -U verdiev_admin -d verdiev_service_center -v ON_ERROR_STOP=1 -f sql/06_benchmark_data.sql
+$ psql -h localhost -U Adzhigaitarov_admin -d Adzhigaitarov_service_center -v ON_ERROR_STOP=1 -f sql/06_benchmark_data.sql
 ==================================================================
 BEGIN
 SET
@@ -61,7 +61,7 @@ ANALYZE
 
 ==================================================================
 Этап 5 из 6 — индексы
-$ psql -h localhost -U verdiev_admin -d verdiev_service_center -v ON_ERROR_STOP=1 -f sql/07_indexes.sql
+$ psql -h localhost -U Adzhigaitarov_admin -d Adzhigaitarov_service_center -v ON_ERROR_STOP=1 -f sql/07_indexes.sql
 ==================================================================
 SET
 CREATE INDEX
@@ -71,7 +71,7 @@ ANALYZE
 
 ==================================================================
 Этап 6 из 6 — роли и права
-$ psql -h localhost -U verdiev_admin -d verdiev_service_center -v ON_ERROR_STOP=1 -f sql/08_roles.sql
+$ psql -h localhost -U Adzhigaitarov_admin -d Adzhigaitarov_service_center -v ON_ERROR_STOP=1 -f sql/08_roles.sql
 ==================================================================
 SET
 CREATE ROLE
