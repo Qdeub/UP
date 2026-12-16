@@ -1,8 +1,8 @@
 # EXPLAIN ANALYZE: прогон до создания индексов I01–I03
-# База: verdiev_service_center · пользователь: verdiev_admin
+# База: Adzhigaitarov_service_center · пользователь: Adzhigaitarov_admin
 
 ------------------------------------------------------------------
-$ psql -h localhost -U verdiev_admin -d verdiev_service_center -v ON_ERROR_STOP=1 -f tests/plan_before.sql
+$ psql -h localhost -U Adzhigaitarov_admin -d Adzhigaitarov_service_center -v ON_ERROR_STOP=1 -f tests/plan_before.sql
 ------------------------------------------------------------------
 SET
 ANALYZE
