@@ -1,5 +1,5 @@
 ==================================================================
-$ psql -h localhost -U verdiev_admin -d verdiev_service_center -v ON_ERROR_STOP=1 -f tests/explain_queries.sql
+$ psql -h localhost -U Adzhigaitarov_admin -d Adzhigaitarov_service_center -v ON_ERROR_STOP=1 -f tests/explain_queries.sql
 ==================================================================
 SET
 ANALYZE
