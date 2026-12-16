@@ -1,20 +1,20 @@
-# Проверка прав доступа: роли verdiev_operator и verdiev_observer
-# БД: verdiev_service_center · схема: service_center · скрипт: tests/roles_permissions.sql
+# Проверка прав доступа: роли Adzhigaitarov_operator и Adzhigaitarov_observer
+# БД: Adzhigaitarov_service_center · схема: service_center · скрипт: tests/roles_permissions.sql
 
 ------------------------------------------------------------------
-[1/2] Подключение под ролью verdiev_operator
-$ psql -h localhost -U verdiev_operator -d verdiev_service_center -e -f tests/roles_permissions.sql
+[1/2] Подключение под ролью Adzhigaitarov_operator
+$ psql -h localhost -U Adzhigaitarov_operator -d Adzhigaitarov_service_center -e -f tests/roles_permissions.sql
 ------------------------------------------------------------------
 SET search_path TO service_center;
 SET
 SELECT current_user, session_user;
    current_user   |   session_user   
 ------------------+------------------
- verdiev_operator | verdiev_operator
+ Adzhigaitarov_operator | Adzhigaitarov_operator
 (1 row)
 
-SELECT has_database_privilege('public', 'verdiev_service_center', 'CONNECT') AS public_connect,
-       has_database_privilege('public', 'verdiev_service_center', 'TEMPORARY') AS public_temp,
+SELECT has_database_privilege('public', 'Adzhigaitarov_service_center', 'CONNECT') AS public_connect,
+       has_database_privilege('public', 'Adzhigaitarov_service_center', 'TEMPORARY') AS public_temp,
        has_schema_privilege('public', 'service_center', 'USAGE') AS public_usage,
        has_table_privilege('public', 'service_center.orders', 'SELECT') AS public_select_orders;
  public_connect | public_temp | public_usage | public_select_orders 
@@ -34,12 +34,12 @@ WHERE n.nspname = 'service_center' AND c.relkind = 'r'
 ORDER BY c.relname;
  table_name  | sel | ins | upd | del |     owner     
 -------------+-----+-----+-----+-----+---------------
- clients     | t   | f   | f   | f   | verdiev_admin
- devices     | t   | f   | f   | f   | verdiev_admin
- employees   | t   | f   | f   | f   | verdiev_admin
- order_items | t   | t   | t   | f   | verdiev_admin
- orders      | t   | t   | t   | f   | verdiev_admin
- services    | t   | f   | f   | f   | verdiev_admin
+ clients     | t   | f   | f   | f   | Adzhigaitarov_admin
+ devices     | t   | f   | f   | f   | Adzhigaitarov_admin
+ employees   | t   | f   | f   | f   | Adzhigaitarov_admin
+ order_items | t   | t   | t   | f   | Adzhigaitarov_admin
+ orders      | t   | t   | t   | f   | Adzhigaitarov_admin
+ services    | t   | f   | f   | f   | Adzhigaitarov_admin
 (6 rows)
 
 SELECT COUNT(*) AS orders_visible FROM orders;
