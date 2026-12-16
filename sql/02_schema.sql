@@ -1,5 +1,5 @@
 CREATE SCHEMA IF NOT EXISTS sc;
-SET search_path TO sc, public;
+SET search_path TO service_center, public;
 CREATE TABLE clients (
     id SERIAL PRIMARY KEY,
     name VARCHAR(150) NOT NULL,
