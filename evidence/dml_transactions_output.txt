@@ -1,18 +1,89 @@
-BEGIN;
-INSERT INTO clients (name, phone, email, address) VALUES ('Иван', '+79990000001', 'ivan@mail.ru', 'Адрес 1');
-INSERT INTO devices (client_id, device_type, brand, model, serial_number) VALUES (1, 'Ноутбук', 'Lenovo', 'ThinkPad', 'SN001');
-INSERT INTO repair_orders (device_id, employee_id, received_at, planned_date, status, problem_description) VALUES (1, 1, '2026-12-01', '2026-12-04', 'new', 'Не включается');
-INSERT INTO order_services (order_id, service_id, quantity, unit_price) VALUES (1, 1, 1, 1500.00);
-COMMIT;
+Лог развёртывания БД сервисного центра (Вердиев, ИС 24/9-2) — 15.12.2026 23:03 UTC+5
+СУБД: PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, 64-bit
 
-BEGIN;
-UPDATE repair_orders SET status = 'in_progress' WHERE id = 1;
-COMMIT;
+==================================================================
+Шаг 1. Создание базы данных
+$ psql -h localhost -U verdiev_admin -d postgres -v ON_ERROR_STOP=1 -f sql/01_create_database.sql
+==================================================================
+CREATE DATABASE
+COMMENT
 
-BEGIN;
-DELETE FROM order_services WHERE order_id = 1;
-ROLLBACK;
+==================================================================
+Шаг 2. Создание схемы и таблиц
+$ psql -h localhost -U verdiev_admin -d verdiev_service_center -v ON_ERROR_STOP=1 -f sql/02_schema.sql
+==================================================================
+BEGIN
+CREATE SCHEMA
+SET
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+COMMIT
 
-BEGIN;
-UPDATE repair_orders SET status = 'completed', completion_date = NULL WHERE id = 1;
-ROLLBACK;
+==================================================================
+Шаг 3. Заполнение базовым набором данных
+$ psql -h localhost -U verdiev_admin -d verdiev_service_center -v ON_ERROR_STOP=1 -f sql/03_seed.sql
+==================================================================
+BEGIN
+SET
+INSERT 0 5
+INSERT 0 20
+INSERT 0 10
+INSERT 0 30
+INSERT 0 50
+INSERT 0 50
+INSERT 0 50
+COMMIT
+
+==================================================================
+Шаг 4. Загрузка нагрузочного набора
+$ psql -h localhost -U verdiev_admin -d verdiev_service_center -v ON_ERROR_STOP=1 -f sql/06_benchmark_data.sql
+==================================================================
+BEGIN
+SET
+INSERT 0 2000
+INSERT 0 3000
+INSERT 0 10000
+INSERT 0 15000
+COMMIT
+ANALYZE
+ table_name  | rows  
+-------------+-------
+ clients     |  2020
+ devices     |  3030
+ orders      | 10050
+ order_items | 15100
+(4 rows)
+
+
+==================================================================
+Шаг 5. Создание индексов
+$ psql -h localhost -U verdiev_admin -d verdiev_service_center -v ON_ERROR_STOP=1 -f sql/07_indexes.sql
+==================================================================
+SET
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+ANALYZE
+
+==================================================================
+Шаг 6. Настройка ролей и прав
+$ psql -h localhost -U verdiev_admin -d verdiev_service_center -v ON_ERROR_STOP=1 -f sql/08_roles.sql
+==================================================================
+SET
+CREATE ROLE
+CREATE ROLE
+REVOKE
+REVOKE
+REVOKE
+REVOKE
+REVOKE
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
