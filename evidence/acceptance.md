@@ -2,7 +2,7 @@
 
 **Проект:** УП 11.01 «Разработка, администрирование и защита баз данных» — база данных сервисного центра
 **Студент:** Аджигайтаров, группа ИС 24/9-2
-**СУБД:** PostgreSQL 16.15 · база `verdiev_service_center` · схема `service_center`
+**СУБД:** PostgreSQL 16.15 · база `Adzhigaitarov_service_center` · схема `service_center`
 **Прогон:** 15.12.2026 — все скрипты выполнены подряд на новой пустой базе ролью-владельцем без прав суперпользователя
 
 Фактический вывод PostgreSQL сохранён в файлах `evidence/`. Проверки, вызывающие ошибки или изменения, выполнялись изолированно: количество записей после них совпадает с исходным.
@@ -18,9 +18,9 @@
 | A07 | D01–D03 и атомарность | Заказ и позиции сохраняются вместе; при ошибке — ничего | D01: заказ 51 с 2 позициями на 7 500,00 (`COMMIT`); D02: статус `completed`, дата заполнена; D03: тестовый заказ удалён, снова 50 заказов / 100 позиций. Негативный тест: ошибка во второй команде → `ROLLBACK`, заказов не прибавилось | Пройдено | `evidence/dml_transactions_output.txt`, `evidence/constraints_check.txt` |
 | A08 | D04: изменение с `ROLLBACK` | Исходные данные сохранены | Внутри транзакции `ТЕСТОВОЕ ИМЯ`, после `ROLLBACK` — `Клиент_1` | Пройдено | `evidence/dml_transactions_output.txt` |
 | A09 | Индексы I01–I03, планы до/после | 3 индекса без дублей PK/UNIQUE; 4 плана; результаты совпадают | План №1 (Q01): Seq Scan 1,012 мс → Index Scan по `idx_orders_status_date` 0,167 мс. План №2 (Q05 за неделю): Seq Scan по orders → Bitmap Index Scan по `idx_orders_receive_date`, 2,869 мс → 2,327 мс. Число строк (145 и 66) и md5 до/после совпадают | Пройдено | `evidence/plans_before.txt`, `evidence/plans_after.txt` |
-| A10 | Подключение под `verdiev_operator` | Разрешённое выполняется, остальное — отказ | SELECT, INSERT/UPDATE `orders` и `order_items` — успешно (с откатом). DELETE, TRUNCATE, справочники, DDL, `CREATE ROLE` — `permission denied` / `must be owner` | Пройдено | `evidence/roles_check.txt` |
-| A11 | Подключение под `verdiev_observer` | Только чтение | SELECT — успешно; любые изменения, DDL, `CREATE ROLE` — отказ | Пройдено | `evidence/roles_check.txt` |
-| A12 | `pg_dump` → восстановление в `verdiev_service_center_restore` → сверка | Без ошибок, всё совпадает | Дамп 267 850 байт; `pg_restore` завершён с кодом 0; количество записей, ограничения, индексы, суммы, md5 заказов и права совпадают — `diff` без различий | Пройдено | `evidence/restore_check.txt`, `backup/database.dump` |
+| A10 | Подключение под `Adzhigaitarov_operator` | Разрешённое выполняется, остальное — отказ | SELECT, INSERT/UPDATE `orders` и `order_items` — успешно (с откатом). DELETE, TRUNCATE, справочники, DDL, `CREATE ROLE` — `permission denied` / `must be owner` | Пройдено | `evidence/roles_check.txt` |
+| A11 | Подключение под `Adzhigaitarov_observer` | Только чтение | SELECT — успешно; любые изменения, DDL, `CREATE ROLE` — отказ | Пройдено | `evidence/roles_check.txt` |
+| A12 | `pg_dump` → восстановление в `Adzhigaitarov_service_center_restore` → сверка | Без ошибок, всё совпадает | Дамп 267 850 байт; `pg_restore` завершён с кодом 0; количество записей, ограничения, индексы, суммы, md5 заказов и права совпадают — `diff` без различий | Пройдено | `evidence/restore_check.txt`, `backup/database.dump` |
 | A13 | Воспроизводимость, отсутствие секретов, отчёт | Прогон на чистой базе без ошибок; паролей нет | Все скрипты `01`–`08` и тесты выполнены подряд на новой базе без ошибок; паролей в материалах нет. Отчёт — проверяется отдельно | Техническая часть пройдена | `evidence/deploy_log.txt` |
 
 ## Выводы по индексам
