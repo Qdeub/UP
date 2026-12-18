@@ -1,5 +1,5 @@
 ==================================================================
-$ psql -h localhost -U verdiev_admin -d verdiev_service_center -e -f tests/01_constraints_check.sql
+$ psql -h localhost -U Adzhigaitarov_admin -d Adzhigaitarov_service_center -e -f tests/01_constraints_check.sql
 ==================================================================
 SET search_path TO service_center;
 SET
